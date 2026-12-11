@@ -13,12 +13,11 @@ It requires an Omni version with audit log follow support in the management API,
 Create a service account on your Omni instance:
 
 ```sh
-omnictl serviceaccount create --use-user-role=false --role=Auditor audit-log-exporter
+omnictl serviceaccount create --role=Auditor audit-log-exporter
 ```
 
 The account must have the `Auditor` role, which grants read access plus the audit log and nothing else.
 On Omni versions that predate the `Auditor` role, use `Admin` instead, which also grants user management and administrative access to every managed Kubernetes cluster.
-Note that `--use-user-role` defaults to true, which would clone the role of the user running the command instead.
 
 The command prints an `OMNI_SERVICE_ACCOUNT_KEY`.
 Run the exporter with it:
